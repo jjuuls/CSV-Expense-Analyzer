@@ -5,6 +5,7 @@ def display_expenses():
 
     with open('expenses.csv', 'r') as f:
 
+        # DictReader lets each CSV row be accessed by column name instead of index position
         reader = csv.DictReader(f)
 
         for row in reader:
@@ -23,6 +24,7 @@ def display_expenses():
 
 def calculate_category_totals():
 
+    # Use a dictionary to group spending totals by category
     category_totals = {}
 
     with open('expenses.csv', 'r') as f:
@@ -33,8 +35,10 @@ def calculate_category_totals():
 
             category = row['category']
 
+            # Convert amount from string to float so it can be used for math
             amount = float(row['amount'])
 
+            # Add to an existing category total, or create the category if it is new
             if category in category_totals:
 
                 category_totals[category] += amount
@@ -50,6 +54,7 @@ def calculate_category_totals():
 
 def find_highest_expense():
 
+    # Keep track of both the largest amount and the row it came from
     highest_expense = 0
 
     highest_row = None
@@ -68,6 +73,7 @@ def find_highest_expense():
 
                 highest_row = row
 
+    # Only display a highest expense if at least one row was found
     if highest_row:
 
         print(f"""
@@ -87,16 +93,18 @@ def calculate_total():
 
     with open('expenses.csv', 'r') as f:
 
-            reader = csv.DictReader(f)
+        reader = csv.DictReader(f)
 
-            for row in reader:
+        for row in reader:
 
-                total += float(row['amount'])
+            total += float(row['amount'])
 
     print(f"${total:.2f}")
         
 
 def main():
+
+    # Running each function in order creates the full expense report
 
     print("All Expenses:")
 
